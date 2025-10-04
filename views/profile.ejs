@@ -1,0 +1,76 @@
+
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blogs</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: #2c2f33;
+      color: #f5f6f7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 32px;
+      color: #ffffff;
+    }
+
+    .post {
+      background-color: #23272a;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+      width: 100%;
+      max-width: 600px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    }
+
+    .post img {
+      width: 100%;
+      max-width: 560px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      border: 2px solid #99aab5;
+    }
+
+    .post h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: #dcddde;
+    }
+
+    .post small {
+      display: block;
+      margin-top: 6px;
+      color: #99aab5;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <h1>my profile</h1>
+
+  
+  <% posts.forEach(post => { %>
+    <div class="post">
+      <img src="<%= post.url %>" alt="<%= post.user %>">
+      <h3><%= post.text %></h3>
+      <form action="/post/delete" method="post">
+        <input type="hidden" value="<%= post.postKey %>" name="post">
+        <button type="submit">delete</button>
+      </form>
+      <small>Posted by <%= post.user || "Anonymous" %></small>
+    </div>
+  <% }) %>
+</body>
+</html>
